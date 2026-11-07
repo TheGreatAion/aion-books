@@ -19,7 +19,7 @@
 </p>
 
 AionBooks keeps your books in one library and gives you a place to read them. The pages look like
-paper, a few painted plants (ivy, lemons, olive) grow in the margins, and the buttons stay out of
+paper, a few painted plants (ivy, grapes, lemons) grow in the margins, and the buttons stay out of
 your way while you read.
 
 It opens **EPUB, Kindle (MOBI and AZW3), PDF, comic book (CBZ) and FictionBook (FB2)** files, sorts
