@@ -1,7 +1,7 @@
 <h1 align="center">AionBooks</h1>
 
 <p align="center">
-  <em>A free, quiet, paper-textured e-book reader and library for Windows and Linux:<br>EPUB, Kindle (MOBI / AZW3), PDF, comics (CBZ) and FB2.</em>
+  <em>An e-book reader and library for Windows and Linux:<br>EPUB, Kindle (MOBI / AZW3), PDF, comics (CBZ) and FB2.</em>
 </p>
 
 <p align="center">
@@ -18,13 +18,12 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/library-dusk.png"><img src="docs/screenshots/library.png" alt="The AionBooks e-book library on Windows: the book you're reading featured at the top, the other books on your nightstand beneath it, and rows of books below" width="860"></picture>
 </p>
 
-AionBooks is a home for your book collection and a calm place to read it. Pages feel like lightly
-weathered paper, a few painted botanicals (ivy, lemons, olive) grow in the margins, and everything
-else stays out of the way of the words.
+AionBooks keeps your books in one library and gives you a place to read them. The pages look like
+paper, a few painted plants (ivy, lemons, olive) grow in the margins, and the buttons stay out of
+your way while you read.
 
-It's a free, open-source e-book reader for Windows and Linux that opens **EPUB, Kindle (MOBI and AZW3), PDF,
-comic book (CBZ) and FictionBook (FB2)** files, keeps them in one library sorted into series and
-shelves, and works entirely offline: no account, no subscription, no tracking.
+It opens **EPUB, Kindle (MOBI and AZW3), PDF, comic book (CBZ) and FictionBook (FB2)** files, sorts
+them into series and shelves, and works offline: no account, no subscription, no tracking.
 
 ## Download
 
@@ -100,7 +99,7 @@ that isn't the store's own.
 
 ### Reading
 - **EPUB, Kindle (MOBI / AZW3), PDF, comics (CBZ) and FictionBook (FB2)**, all in the same reader.
-- **A real page curl** as you turn, and **page edges** either side that show how far through the book you are.
+- **A page curl** as you turn, and **page edges** either side that show how far through the book you are.
 - **Single page, two-page spread, or continuous scroll**, with a choice of typefaces, or add your own
   `.ttf`, `.otf`, `.woff` or `.woff2` fonts.
 - **Search inside the book**, **footnote pop-ups**, and a **dictionary** for any word you select.
@@ -109,14 +108,14 @@ that isn't the store's own.
   back, so it can't spoil anything. Wikipedia is there too, if you ask, with a warning that it may.
 - **Read aloud** with the voices already on your computer, following along sentence by sentence.
 - **Highlights, notes and bookmarks**, exportable to Markdown.
-- **Time left** in the chapter and the book, learned from how fast you actually read, or pages left, or
+- **Time left** in the chapter and the book, learned from how fast you read, or pages left, or
   just the percentage.
 - Three papers (**Linen**, **Parchment** and **Dusk**), plus spacing, margins and size controls.
 - **Dusk when your computer is dark**, if you like: it follows your system’s light and dark mode.
 - **Back to where you were:** after a jump to the contents, a search result, a footnote or a bookmark, one click takes you back. Dragging the progress bar shows which chapter you’d land in.
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/reader-dusk.png"><img src="docs/screenshots/reader.png" alt="Reading an EPUB in AionBooks: a two-page spread on warm paper, with running heads, page numbers, the pages left in the chapter and marks where chapters begin" width="860"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/reader-dusk.png"><img src="docs/screenshots/reader.png" alt="Reading an EPUB in AionBooks: a two-page spread on the Linen paper, with running heads, page numbers, the pages left in the chapter and marks where chapters begin" width="860"></picture>
 </p>
 
 ### Your commonplace book
@@ -127,7 +126,7 @@ right there.
 ### Your reading
 Its own page in the sidebar: a year in books, month by month (what you finished, how long each took and
 how you rated it), plus time spent reading, streaks, pages turned, a fourteen-day chart, your most-read books, and a daily
-reading goal that fills a small ring in the sidebar.
+reading goal that fills a ring in the sidebar.
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/stats-dusk.png"><img src="docs/screenshots/stats.png" alt="Your reading: time spent reading, current streak, books finished, pages turned, a 14-day chart and the books you spent the most time with" width="860"></picture>
@@ -154,7 +153,7 @@ in-app purchases.
 Amazon's apps can't be opened.
 
 **Does it work offline?** Completely. It only goes online when you look up a word or a character,
-and to check for updates, each of which you can turn off or simply not use.
+and to check for updates, each of which you can turn off or not use.
 
 **Does it run on Linux?** Yes: an AppImage for most distributions and a .deb for Ubuntu, Debian and the
 like. See [Download](#linux).
