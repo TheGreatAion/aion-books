@@ -19,9 +19,7 @@ test('adding a copy of a book you have asks whether to keep it', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aion-copy-'));
   const copy = path.join(dir, 'pear-tree-again.epub');
   fs.writeFileSync(copy, Buffer.concat([fs.readFileSync(path.join(OUT, 'pear-tree.epub')), Buffer.from('\n')]));
-  await app.evaluate(({ dialog }, file) => {
-    dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [file] });
-  }, copy);
+  await app.answerDialogs([copy]);
   const before = await page.evaluate(() => window.UI.State.books.length);
   await page.click('#addBooks');
   await expect(page.locator('#modal h3')).toHaveText('Already in your library?');

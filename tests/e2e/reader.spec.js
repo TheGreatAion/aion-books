@@ -41,7 +41,7 @@ test('reopens a book where you left off', async () => {
 // A narrow window shows one column, and pages often start mid-paragraph; the
 // saved place must still bring you back to the same page, not the one before.
 test('reopens on the same page in a narrow window', async () => {
-  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(800, 560));
+  await app.bounds({ width: 800, height: 560 });
   try {
     await page.waitForTimeout(500);
     await openBook(page, 'The Pear Tree Letters');
@@ -53,7 +53,7 @@ test('reopens on the same page in a narrow window', async () => {
     await openBook(page, 'The Pear Tree Letters');
     await expect.poll(async () => (await probe(page)).position, { timeout: 15000 }).toBe(here);
   } finally {
-    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1280, 840));
+    await app.bounds({ width: 1280, height: 840 });
   }
 });
 
@@ -287,7 +287,7 @@ test('a stretched cover page keeps the picture’s proportions', async () => {
   const other = await launch({ books: ['svg-cover.epub'] });
   try {
     for (const [w, h] of [[1280, 840], [760, 600]]) {
-      await other.app.evaluate(({ BrowserWindow }, s) => BrowserWindow.getAllWindows()[0].setSize(s[0], s[1]), [w, h]);
+      await other.app.bounds({ width: w, height: h });
       await other.page.waitForTimeout(300);
       await openBook(other.page, 'The Winter Orchard');
       const frame = await bookFrame(other.page, 'svg image');
@@ -313,7 +313,7 @@ test('a stretched cover page keeps the picture’s proportions', async () => {
 test('click a picture to see it full size and zoom in', async () => {
   const other = await launch({ books: ['svg-cover.epub'] });
   try {
-    await other.app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1280, 840));
+    await other.app.bounds({ width: 1280, height: 840 });
     await openBook(other.page, 'The Winter Orchard');
     const frame = await bookFrame(other.page, 'svg image');
     await frame.locator('svg').first().click();
