@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self' file: blob: data:; script-src 'self' file:; style-src 'self' file: blob: data: 'unsafe-inline'; img-src 'self' file: data: blob:; font-src 'self' file: data: blob: aion-font:; frame-src 'self' file: blob: about:; media-src blob: data:;"
+    content="default-src 'self' file: blob: data:; script-src 'self' file:; style-src 'self' file: blob: data: 'unsafe-inline'; img-src 'self' file: data: blob: http://aion.localhost; font-src 'self' file: data: blob: aion-font: http://aion.localhost; connect-src 'self' file: blob: data: ipc: http://ipc.localhost; frame-src 'self' file: blob: about:; media-src blob: data:;"
   />
   <title>AionBooks</title>
   <link rel="stylesheet" href="styles.css" />
@@ -229,6 +229,7 @@
   <section class="finished" id="finished" hidden aria-label="Finished"></section>
   <div class="lightbox" id="lightbox" hidden tabindex="-1" role="dialog" aria-label="Picture"></div>
 
+  <script src="bridge.js"></script>
   <script src="ornaments.js"></script>
   <script src="painted.js"></script>
   <script src="series.js"></script>

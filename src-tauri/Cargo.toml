@@ -1,0 +1,59 @@
+[package]
+name = "aionbooks"
+version = "0.0.0" # the app's own version is the one in package.json
+description = "A quiet e-book reader and library."
+authors = ["TheGreatAion"]
+license = "MIT"
+repository = "https://github.com/TheGreatAion/aion-books"
+edition = "2021"
+
+[lib]
+name = "aionbooks_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2.13", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+regex = "1"
+unicode-normalization = "0.1"
+percent-encoding = "2"
+sha1 = "0.10"
+sha2 = "0.10"
+base64 = "0.22"
+flate2 = "1"
+zip = { version = "4", default-features = false, features = ["deflate"] }
+quick-xml = "0.42"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif"] }
+notify = "8"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls", "charset", "http2", "system-proxy"] }
+dirs = "6"
+winreg = "0.55"
+webview2-com = "0.39"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_System_Com"] }
+
+[features]
+# Lets the app tests answer file dialogs and size the window. Never in a release.
+test-hooks = []
+custom-protocol = ["tauri/custom-protocol"]
+
+[dev-dependencies]
+tempfile = "3"
+
+# The app's own code builds quickly while working on it; image resizing and
+# unzipping are far too slow without optimization.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
