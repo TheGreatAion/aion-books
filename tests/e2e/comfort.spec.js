@@ -1,7 +1,7 @@
 // The small things: finding your way back after a jump, the progress bar's
 // chapter label, Undo, choosing several books, the keyboard in the library,
 // the window remembering itself, following Windows' dark mode and tidy titles.
-const { test, expect, _electron: electron } = require('@playwright/test');
+const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -111,7 +111,7 @@ test.describe('in the reader and the library', () => {
     await expect(cards.nth(0)).toBeFocused();
     // Down a row: the book below, in the same column.
     // A narrow window, so the books wrap onto a second row.
-    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(780, 840));
+    await app.bounds({ width: 780, height: 840 });
     await page.waitForTimeout(500);
     await cards.first().focus();
     const cols = await page.evaluate(() => { const cs = [...document.querySelectorAll('#grid .card[data-id]')]; const top = cs[0].getBoundingClientRect().top; return cs.filter((c) => Math.abs(c.getBoundingClientRect().top - top) < 4).length; });
@@ -120,7 +120,7 @@ test.describe('in the reader and the library', () => {
     await expect(cards.nth(cols)).toBeFocused();
     await page.keyboard.press('ArrowUp');
     await expect(cards.nth(0)).toBeFocused();
-    await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setSize(1280, 840));
+    await app.bounds({ width: 1280, height: 840 });
     await page.keyboard.press('End');
     await expect(cards.last()).toBeFocused();
     await page.keyboard.press('Home');
@@ -155,16 +155,11 @@ test.describe('in the reader and the library', () => {
 test('the window opens at the size and place you left it', async () => {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'aion-win-'));
   let { app } = await launch({ books: ['pear-tree.epub'], dataDir });
-  await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].setBounds({ x: 120, y: 90, width: 1010, height: 700 }));
+  await app.bounds({ x: 120, y: 90, width: 1010, height: 700 });
   await new Promise((r) => setTimeout(r, 900));
   await app.close();
-  ({ app } = await launch({ books: [], dataDir }).catch(async () => {
-    // (No books to import this time: wait for the window instead.)
-    const a = await electron.launch({ args: [path.join(__dirname, '../..')], env: { ...process.env, AION_DATA_DIR: dataDir } });
-    await a.firstWindow();
-    return { app: a };
-  }));
-  const b = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows()[0].getBounds());
+  ({ app } = await launch({ books: [], dataDir }));
+  const b = await app.bounds();
   expect(b).toMatchObject({ x: 120, y: 90, width: 1010, height: 700 });
   await app.close();
 });
