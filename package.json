@@ -7,13 +7,17 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
+    "start:tauri": "cargo run --manifest-path src-tauri/Cargo.toml --features custom-protocol",
     "test": "npm run test:unit && npm run test:app",
     "test:unit": "node --test \"tests/unit/*.test.js\"",
-    "test:app": "playwright test",
+    "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml --features test-hooks,custom-protocol",
+    "build:test": "cargo build --manifest-path src-tauri/Cargo.toml --features test-hooks,custom-protocol",
+    "test:app": "npm run build:test && playwright test",
     "fixtures": "node tests/fixtures/make-fixtures.js",
     "pack": "electron-builder --win dir",
     "pack:linux": "electron-builder --linux dir",
     "dist": "electron-builder --win nsis",
+    "dist:tauri": "node scripts/installer.js",
     "dist:linux": "electron-builder --linux AppImage deb",
     "version": "node scripts/site-version.js",
     "release": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/release.ps1"
@@ -43,6 +47,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
+    "@tauri-apps/cli": "^2.13.1",
     "electron": "^44.5.1",
     "electron-builder": "^26.15.3"
   },
