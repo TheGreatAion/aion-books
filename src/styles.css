@@ -151,6 +151,37 @@ button {
   -webkit-app-region: no-drag;
 }
 
+/* Window buttons, drawn by the page (see bridge.js) */
+.win-buttons {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  height: 44px;
+  color: var(--ink-2);
+  -webkit-app-region: no-drag;
+}
+.win-buttons button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  transition: background-color 0.12s;
+}
+.win-buttons button:hover {
+  background: var(--line);
+}
+.win-buttons [data-win='close']:hover {
+  background: #b3402f;
+  color: #fff;
+}
+.is-fullscreen .win-buttons {
+  display: none;
+}
+
 /* Scrollbars */
 ::-webkit-scrollbar {
   width: 10px;
