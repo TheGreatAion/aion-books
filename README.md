@@ -201,6 +201,12 @@ npm start
 | `npm run pack:linux` | On Linux: build an unpacked copy → `release/linux-unpacked/aionbooks` |
 | `npm run dist:linux` | On Linux: build the AppImage and .deb → `release/AionBooks-x.y.z.AppImage`, `.deb` |
 | `npm run release` | Build the installer and publish it as a GitHub release (needs `gh auth login`) |
+| `npm run start:tauri` | Run the Tauri version from source (Windows)                     |
+| `npm run test:rust` | Run the Rust unit tests                                          |
+| `npm run dist:tauri` | Build the Tauri installer → `src-tauri/target/release/bundle/nsis/` |
+
+The Tauri version, in `src-tauri`, needs [Rust](https://rustup.rs) and the Visual Studio C++ build tools.
+It shares the interface in `src` with the Electron version, and `npm test` runs the app tests against it.
 
 Close any running copy before building, because it locks `release/win-unpacked`.
 
