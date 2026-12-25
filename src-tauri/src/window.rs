@@ -26,7 +26,7 @@ pub fn create(app: &App, handle: &AppHandle) -> tauri::Result<WebviewWindow> {
     let dusk = app.store().setting("theme") == "dusk";
     let paper = if dusk { Color(0x2b, 0x26, 0x20, 255) } else { Color(0xef, 0xe6, 0xd3, 255) };
     let (saved, maximized) = saved_bounds(app);
-    let win = WebviewWindowBuilder::new(handle, "main", WebviewUrl::App("index.html".into()))
+    let window = WebviewWindowBuilder::new(handle, "main", WebviewUrl::App("index.html".into()))
         .title("AionBooks")
         .inner_size(USUAL.0, USUAL.1)
         .min_inner_size(SMALLEST.0, SMALLEST.1)
@@ -61,8 +61,10 @@ pub fn create(app: &App, handle: &AppHandle) -> tauri::Result<WebviewWindow> {
                 let _ = win.show();
                 let _ = win.set_focus();
             }
-        })
-        .build()?;
+        });
+    #[cfg(feature = "test-hooks")]
+    let window = debuggable(window);
+    let win = window.build()?;
     if let Some(b) = saved.and_then(|b| fit(b, &win.available_monitors().unwrap_or_default())) {
         let _ = win.set_position(b.0);
         let _ = win.set_size(b.1);
@@ -91,6 +93,19 @@ pub fn create(app: &App, handle: &AppHandle) -> tauri::Result<WebviewWindow> {
         _ => {}
     });
     Ok(win)
+}
+
+/// Opens the port the app tests drive the window through. It's asked for here
+/// because WebView2 ignores WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS in a program
+/// run as administrator, as everything on GitHub's machines is. The other
+/// arguments are the usual ones, which these replace.
+#[cfg(feature = "test-hooks")]
+fn debuggable<'a, M: tauri::Manager<tauri::Wry>>(window: WebviewWindowBuilder<'a, tauri::Wry, M>) -> WebviewWindowBuilder<'a, tauri::Wry, M> {
+    const USUAL: &str = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --autoplay-policy=no-user-gesture-required";
+    match std::env::var("AION_TEST_PORT") {
+        Ok(port) => window.additional_browser_args(&format!("{USUAL} --remote-debugging-port={port}")),
+        Err(_) => window,
+    }
 }
 
 /// Where the web view keeps its own files: apart from the library, unless this
