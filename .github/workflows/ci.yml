@@ -9,7 +9,10 @@ on:
 jobs:
   test:
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 60 # the first build of the Rust crates is a long one
+    env:
+      CARGO_INCREMENTAL: 0
+      CARGO_PROFILE_DEV_DEBUG: 0
     steps:
       - uses: actions/checkout@v4
 
@@ -18,11 +21,26 @@ jobs:
           node-version: 22
           cache: npm
 
+      # Rust and WebView2 are already on GitHub's Windows machines. Building the
+      # crates the app uses takes most of the time, so they're kept between runs.
+      - name: Keep the Rust build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            src-tauri/target
+          key: rust-${{ runner.os }}-${{ hashFiles('src-tauri/Cargo.lock', 'src-tauri/Cargo.toml') }}
+          restore-keys: rust-${{ runner.os }}-
+
       - name: Install
         run: npm ci
 
       - name: Unit tests
         run: npm run test:unit
+
+      - name: Rust tests
+        run: npm run test:rust
 
       - name: App tests
         run: npm run test:app
@@ -38,71 +56,3 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 7
-
-  test-linux:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install
-        run: npm ci
-
-      # A virtual display for the app, and Chromium's sandbox allowed to start
-      # (Ubuntu's AppArmor blocks it for unpacked Electron otherwise).
-      - name: Prepare display and sandbox
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y xvfb
-          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-
-      - name: Unit tests
-        run: npm run test:unit
-
-      - name: App tests
-        run: xvfb-run --auto-servernum npm run test:app
-        env:
-          CI: 'true'
-
-      - name: Keep the test report
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-report-linux
-          path: |
-            playwright-report/
-            test-results/
-          retention-days: 7
-
-  build-linux:
-    if: github.event_name != 'pull_request'
-    needs: test-linux
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - name: Install
-        run: npm ci
-
-      - name: Build AppImage and deb
-        run: npx electron-builder --linux AppImage deb --publish never
-
-      - name: Keep the Linux builds
-        uses: actions/upload-artifact@v4
-        with:
-          name: aionbooks-linux
-          path: |
-            release/*.AppImage
-            release/*.deb
-          retention-days: 14
