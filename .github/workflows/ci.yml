@@ -89,7 +89,6 @@ jobs:
 
   build-linux:
     if: github.event_name != 'pull_request'
-    needs: test-linux
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
