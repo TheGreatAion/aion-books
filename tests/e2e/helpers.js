@@ -27,7 +27,7 @@ const freePort = () =>
 async function start(args, dataDir) {
   const port = await freePort();
   const child = spawn(EXE, args, {
-    env: { ...process.env, AION_DATA_DIR: dataDir, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: `--remote-debugging-port=${port}` },
+    env: { ...process.env, AION_DATA_DIR: dataDir, AION_TEST_PORT: String(port) },
     stdio: ['ignore', 'ignore', 'inherit'],
   });
   const ended = new Promise((r) => child.once('exit', r));
