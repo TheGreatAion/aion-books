@@ -8,7 +8,7 @@
   "scripts": {
     "start": "electron .",
     "start:tauri": "cargo run --manifest-path src-tauri/Cargo.toml --features custom-protocol",
-    "test": "npm run test:unit && npm run test:app",
+    "test": "npm run test:unit && npm run test:rust && npm run test:app",
     "test:unit": "node --test \"tests/unit/*.test.js\"",
     "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml --features test-hooks,custom-protocol",
     "build:test": "cargo build --manifest-path src-tauri/Cargo.toml --features test-hooks,custom-protocol",

@@ -195,12 +195,12 @@ npm start
 | Command           | What it does                                                        |
 | ----------------- | ------------------------------------------------------------------- |
 | `npm start`       | Run the app from source                                             |
-| `npm test`        | Run the unit tests and the app tests                                |
+| `npm test`        | Run every test: JavaScript, Rust and the app itself (Windows)       |
 | `npm run pack`    | Build an unpacked copy → `release/win-unpacked/AionBooks.exe`      |
 | `npm run dist`    | Build the installer → `release/AionBooks-Setup-x.y.z.exe`          |
 | `npm run pack:linux` | On Linux: build an unpacked copy → `release/linux-unpacked/aionbooks` |
 | `npm run dist:linux` | On Linux: build the AppImage and .deb → `release/AionBooks-x.y.z.AppImage`, `.deb` |
-| `npm run release` | Build the installer and publish it as a GitHub release (needs `gh auth login`) |
+| `npm run release` | Test and build the Tauri version, and publish it as a GitHub release (needs `gh auth login`) |
 | `npm run start:tauri` | Run the Tauri version from source (Windows)                     |
 | `npm run test:rust` | Run the Rust unit tests                                          |
 | `npm run dist:tauri` | Build the Tauri installer → `src-tauri/target/release/bundle/nsis/` |
@@ -210,10 +210,10 @@ It shares the interface in `src` with the Electron version, and `npm test` runs 
 
 Close any running copy before building, because it locks `release/win-unpacked`.
 
-To publish a new version: bump `version` in `package.json`, commit and push, then run `npm run release`.
-Once the release is up, GitHub Actions builds the AppImage and .deb and adds them to it. The script
-waits for that build and says whether the Linux files made it; if not, it prints the run's link and
-the command to run it again. Installed copies pick the new version up automatically.
+To publish a new version: bump `version` in `package.json`, write what's new in
+`release-notes/<version>.md`, commit and push, then run `npm run release`. It runs the tests, builds
+the Tauri installer for Windows and publishes it with the notes. Installed copies pick the new version
+up automatically.
 
 ### How it's put together
 
