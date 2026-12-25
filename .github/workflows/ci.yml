@@ -10,6 +10,10 @@ jobs:
   test:
     runs-on: windows-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
 
@@ -25,7 +29,7 @@ jobs:
         run: npm run test:unit
 
       - name: App tests
-        run: npm run test:app
+        run: npm run test:app -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
         env:
           CI: 'true'
 
@@ -33,7 +37,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
@@ -42,6 +46,10 @@ jobs:
   test-linux:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
 
@@ -65,7 +73,7 @@ jobs:
         run: npm run test:unit
 
       - name: App tests
-        run: xvfb-run --auto-servernum npm run test:app
+        run: xvfb-run --auto-servernum npm run test:app -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
         env:
           CI: 'true'
 
@@ -73,7 +81,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report-linux
+          name: playwright-report-linux-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
