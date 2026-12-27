@@ -356,6 +356,9 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; 
 .last .download { background: var(--foil); color: #2a2017; box-shadow: none; font-size: 20px; }
 .last .download.alt { background: none; color: var(--foil); box-shadow: inset 0 0 0 1.5px var(--foil-dim); }
 .last .download.alt:hover { box-shadow: inset 0 0 0 1.5px var(--foil); }
+.tip { display: flex; align-items: center; justify-content: center; gap: 0.55em; margin-top: 30px; color: var(--foil-dim); font-size: 20px; }
+.tip svg { width: 1.35em; height: 1.35em; flex: none; }
+.tip a { color: var(--foil); }
 .vine { position: absolute; left: 0; top: 0; width: min(620px, 74vw); filter: drop-shadow(8px 20px 10px rgba(10, 6, 0, 0.3)); }
 footer { padding: 26px 0 44px; text-align: center; color: var(--foil-dim); font-size: 17px; }
 footer p:first-child { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; margin-bottom: 6px; }
@@ -415,6 +418,7 @@ footer p:first-child a { padding: 8px 0; }
   .letters { columns: 1; }
   .last .buttons { flex-direction: column; }
   .last .download { justify-content: center; }
+  .tip { flex-direction: column; }
 }
 
 /* Without scripts, the pages are laid out one after another. */
