@@ -243,4 +243,7 @@ the engine behind the [Foliate](https://johnfactotum.github.io/foliate/) reader.
 
 ## License
 
-[GPL v3](LICENSE) © TheGreatAion
+[GPL v3](LICENSE) © TheGreatAion. If you share a version built from this code, its source has to be
+open under the same license.
+
+The Aion name and logo are not covered by that license. See [Name and logo](TRADEMARKS.md).
